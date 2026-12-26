@@ -1,0 +1,10 @@
+# docker compose run --rm lab            -> seluruh eksperimen (sekitar 30 menit), keluaran di ./runs
+# docker compose run --rm lab pytest     -> tes otomatis
+services:
+  lab:
+    build: .
+    image: aisec-lab
+    network_mode: none          # tanpa jaringan luar; lab memakai namespace di dalam container
+    cap_add: [NET_ADMIN, SYS_ADMIN]   # membuat namespace, bridge, dan aturan iptables
+    security_opt: ["apparmor=unconfined"]   # profil bawaan menolak mount yang dibutuhkan `ip netns`
+    volumes: ["./runs:/opt/aisec/runs"]

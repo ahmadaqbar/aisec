@@ -1,12 +1,12 @@
+# Dependency langsung. Seluruh versi turunan dikunci di requirements.lock (Python 3.12, Ubuntu 24.04).
 scikit-learn==1.9.1
 onnxruntime==1.29.0
 shap==0.54.1
-skl2onnx
-fastapi
-uvicorn
-numpy
-pandas
-matplotlib
-joblib
-requests
-httpx
+skl2onnx==1.21.0
+fastapi==0.168.4
+uvicorn==0.58.0
+numpy==2.5.5
+matplotlib==3.11.2
+joblib==1.6.0
+requests==2.34.2
+httpx==0.29.0

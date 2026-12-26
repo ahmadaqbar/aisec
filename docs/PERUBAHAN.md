@@ -45,3 +45,17 @@ Risiko tersisa:
 - Satu token dipakai collector dan analis, jadi audit log belum membedakan identitas analis.
 - Pseudonim pada bukti historis tetap dapat dibalik karena kunci lamanya sudah publik.
 - Blokir berbasis IP tetap rentan terhadap sumber palsu (S1).
+
+## Kelompok 3: Docker, versi dependency, dan README
+
+| File | Masalah awal | Solusi |
+|---|---|---|
+| `Dockerfile`, `compose.yaml`, `.dockerignore` | Luaran Docker belum ada | Satu image berisi seluruh lab; base image dikunci dengan digest; berjalan tanpa jaringan luar |
+| `requirements.txt`, `requirements.lock` | Versi tidak dikunci | Dependency langsung dikunci; seluruh turunannya di lock. FastAPI 0.168.4 sesuai Tabel II paper. `pandas` tidak lagi didaftarkan langsung karena hanya dipakai oleh SHAP |
+| `lab/teardown.sh` | Tidak ada pembersihan; akun `labuser` tertinggal | Menghapus namespace dan bridge; akun dihapus dengan `--hapus-user` |
+| `README.md` | Paket `curl`/`ethtool` tidak tercantum, status uji lama | Ditulis ulang |
+
+Risiko tersisa:
+- `SYS_ADMIN` adalah hak besar; container ini bukan batas keamanan untuk kode yang tidak dipercaya.
+- Versi paket apt (Suricata, Nmap, dan lainnya) mengikuti repositori Ubuntu 24.04 dan tidak dikunci.
+- `apparmor=unconfined` ditetapkan berdasarkan perilaku profil bawaan Docker; host pengujian tidak memakai AppArmor.

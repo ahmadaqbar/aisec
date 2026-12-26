@@ -1,0 +1,16 @@
+# keluaran eksperimen baru (results/ dan models/ historis tetap dilacak)
+runs/
+# sisa alat dan cache
+hydra.restore
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# rahasia lokal
+.env
+*.key
+*.pem
+# keadaan proses (memuat IP asli)
+soar_state.json*
+collector_state.json*

@@ -1,0 +1,67 @@
+{
+ "raw": {
+  "timestamp": "2026-12-22T15:23:59.735940+0700",
+  "event_type": "flow",
+  "src_ip": "host-deb8dfca09",
+  "src_port": 53320,
+  "dest_ip": "10.10.0.10",
+  "dest_port": 22,
+  "proto": "TCP",
+  "flow": {
+   "pkts_toserver": 12,
+   "pkts_toclient": 10,
+   "bytes_toserver": 1843,
+   "bytes_toclient": 2523,
+   "start": "2026-12-22T15:23:48.455682+0700",
+   "end": "2026-12-22T15:23:48.522582+0700",
+   "age": 0,
+   "state": "closed",
+   "reason": "timeout",
+   "alerted": false
+  }
+ },
+ "alert": {
+  "@timestamp": "2026-12-22T08:23:59.786999+00:00",
+  "event": {
+   "kind": "alert",
+   "dataset": "suricata.flow",
+   "count": 1
+  },
+  "source": {
+   "ip_pseudonym": "host-deb8dfca09"
+  },
+  "destination": {
+   "port": 22
+  },
+  "rule": {
+   "name": "bruteforce"
+  },
+  "threat": {
+   "framework": "MITRE ATT&CK",
+   "technique_id": "T1110.001",
+   "technique": "Brute Force: Password Guessing",
+   "tactic": "Credential Access"
+  },
+  "ai": {
+   "model": "rf-flow-onnx",
+   "max_score": 0.999971866607666,
+   "top_features": [
+    {
+     "feature": "bytes_down",
+     "value": 2523.0,
+     "shap": 0.107
+    },
+    {
+     "feature": "n60",
+     "value": 1.0,
+     "shap": 0.103
+    },
+    {
+     "feature": "small10",
+     "value": 0.0,
+     "shap": 0.1
+    }
+   ]
+  }
+ }
+}

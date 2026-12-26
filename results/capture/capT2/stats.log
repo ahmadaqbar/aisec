@@ -1,0 +1,67 @@
+------------------------------------------------------------------------------------
+Date: 12/22/2026 -- 14:20:46 (uptime: 0d, 00h 06m 51s)
+------------------------------------------------------------------------------------
+Counter                                       | TM Name                   | Value
+------------------------------------------------------------------------------------
+capture.kernel_packets                        | Total                     | 48160
+capture.afpacket.busy_loop_avg                | Total                     | 1
+capture.afpacket.polls                        | Total                     | 6198424
+capture.afpacket.poll_timeout                 | Total                     | 2960
+capture.afpacket.poll_data                    | Total                     | 6195463
+decoder.pkts                                  | Total                     | 48160
+decoder.bytes                                 | Total                     | 4778232
+decoder.invalid                               | Total                     | 260
+decoder.ipv4                                  | Total                     | 48102
+decoder.ethernet                              | Total                     | 48160
+decoder.arp                                   | Total                     | 58
+decoder.tcp                                   | Total                     | 47642
+tcp.syn                                       | Total                     | 8807
+tcp.synack                                    | Total                     | 7481
+tcp.rst                                       | Total                     | 6707
+decoder.icmpv4                                | Total                     | 200
+decoder.avg_pkt_size                          | Total                     | 99
+decoder.max_pkt_size                          | Total                     | 1530
+flow.total                                    | Total                     | 8808
+flow.tcp                                      | Total                     | 8807
+flow.icmpv4                                   | Total                     | 1
+flow.wrk.spare_sync_avg                       | Total                     | 96
+flow.wrk.spare_sync                           | Total                     | 90
+flow.wrk.spare_sync_incomplete                | Total                     | 28
+decoder.event.ipv4.trunc_pkt                  | Total                     | 260
+flow.wrk.flows_evicted_needs_work             | Total                     | 156
+flow.wrk.flows_evicted_pkt_inject             | Total                     | 294
+flow.wrk.flows_evicted                        | Total                     | 66
+flow.wrk.flows_injected                       | Total                     | 156
+flow.wrk.flows_injected_max                   | Total                     | 2
+tcp.sessions                                  | Total                     | 8807
+tcp.ssn_from_cache                            | Total                     | 213
+tcp.ssn_from_pool                             | Total                     | 8594
+tcp.ack_unseen_data                           | Total                     | 371
+tcp.segment_from_cache                        | Total                     | 7262
+tcp.segment_from_pool                         | Total                     | 18
+tcp.reassembly_gap                            | Total                     | 138
+app_layer.flow.http                           | Total                     | 1928
+app_layer.tx.http                             | Total                     | 1928
+app_layer.flow.ssh                            | Total                     | 152
+app_layer.error.ssh.gap                       | Total                     | 138
+flow.end.state.established                    | Total                     | 1
+flow.end.state.closed                         | Total                     | 8807
+flow.end.tcp_state.closed                     | Total                     | 8807
+flow.end.tcp_liberal                          | Total                     | 138
+flow.mgr.full_hash_pass                       | Total                     | 41
+flow.mgr.rows_per_sec                         | Total                     | 6553
+flow.spare                                    | Total                     | 10908
+flow.mgr.rows_maxlen                          | Total                     | 2
+flow.mgr.flows_checked                        | Total                     | 10295
+flow.mgr.flows_notimeout                      | Total                     | 1552
+flow.mgr.flows_timeout                        | Total                     | 8743
+flow.mgr.flows_evicted                        | Total                     | 8743
+flow.mgr.flows_evicted_needs_work             | Total                     | 156
+memcap_pressure                               | Total                     | 5
+memcap_pressure_max                           | Total                     | 5
+flow.recycler.recycled                        | Total                     | 8590
+flow.recycler.queue_avg                       | Total                     | 18
+flow.recycler.queue_max                       | Total                     | 424
+tcp.memuse                                    | Total                     | 1212416
+tcp.reassembly_memuse                         | Total                     | 229376
+flow.memuse                                   | Total                     | 7553808

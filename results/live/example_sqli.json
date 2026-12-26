@@ -1,0 +1,64 @@
+{
+ "raw": {
+  "timestamp": "2026-12-22T15:24:22.464443+0700",
+  "event_type": "http",
+  "src_ip": "host-b53acae516",
+  "src_port": 48908,
+  "dest_ip": "10.10.0.10",
+  "dest_port": 80,
+  "proto": "TCP",
+  "http": {
+   "hostname": "10.10.0.10",
+   "url": "/search?q=%27%20ORDER%20BY%205--",
+   "http_user_agent": "Python-urllib/3.13",
+   "http_method": "GET",
+   "protocol": "HTTP/1.1",
+   "status": 200,
+   "length": 5
+  }
+ },
+ "alert": {
+  "@timestamp": "2026-12-22T08:24:22.543134+00:00",
+  "event": {
+   "kind": "alert",
+   "dataset": "suricata.http",
+   "count": 1
+  },
+  "source": {
+   "ip_pseudonym": "host-b53acae516"
+  },
+  "destination": {
+   "port": 80
+  },
+  "rule": {
+   "name": "sqli"
+  },
+  "threat": {
+   "framework": "MITRE ATT&CK",
+   "technique_id": "T1190",
+   "technique": "Exploit Public-Facing Application",
+   "tactic": "Initial Access"
+  },
+  "ai": {
+   "model": "rf-web-onnx",
+   "max_score": 0.9999993443489075,
+   "top_features": [
+    {
+     "feature": "comments",
+     "value": 1.0,
+     "shap": 0.228
+    },
+    {
+     "feature": "quotes",
+     "value": 1.0,
+     "shap": 0.191
+    },
+    {
+     "feature": "url_len",
+     "value": 24.0,
+     "shap": 0.05
+    }
+   ]
+  }
+ }
+}

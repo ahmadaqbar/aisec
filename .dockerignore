@@ -1,0 +1,8 @@
+.git
+aisec.zip
+runs
+.env
+hydra.restore
+**/__pycache__
+.venv
+venv

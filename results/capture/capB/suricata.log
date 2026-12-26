@@ -1,0 +1,24 @@
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Notice: suricata: This is Suricata version 7.0.3 RELEASE running in SYSTEM mode
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: cpu: CPUs/cores online: 2
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: suricata: Setting engine mode to IDS mode by default
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: exception-policy: master exception-policy set to: auto
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: ioctl: eth0: MTU 1500
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: flow: emergency timeout value 100 for 'established' must be below regular value 30
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: flow: emergency timeout value 5 for 'new' must be below regular value 3
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: flow: emergency timeout value 10 for 'closed' must be below regular value 1
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: flow: emergency timeout value 10 for 'new' must be below regular value 3
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: flow: emergency timeout value 10 for 'new' must be below regular value 3
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: logopenfile: fast output device (regular) initialized: fast.log
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: logopenfile: stats output device (regular) initialized: stats.log
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: detect: No rule files match the pattern /var/lib/suricata/rules/suricata.rules
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Warning: detect: 1 rule files specified, but no rules were loaded!
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: detect: 0 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Error: af-packet: fanout not supported by kernel: Kernel too old or cluster-id 99 already in use.
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Info: runmodes: Going to use 1 ReceiveAFP receive thread(s)
+[5598 - Suricata-Main] 2026-12-22 13:59:10 Notice: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+[5598 - Suricata-Main] 2026-12-22 14:03:10 Notice: suricata: Signal Received.  Stopping engine.
+[5598 - Suricata-Main] 2026-12-22 14:03:10 Info: suricata: time elapsed 240.036s
+[5598 - Suricata-Main] 2026-12-22 14:03:11 Info: counters: Alerts: 0
+[5598 - Suricata-Main] 2026-12-22 14:03:11 Notice: device: eth0: packets: 44326, drops: 0 (0.00%), invalid chksum: 0

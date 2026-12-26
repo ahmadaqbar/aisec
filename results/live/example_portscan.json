@@ -1,0 +1,67 @@
+{
+ "raw": {
+  "timestamp": "2026-12-22T15:23:46.779434+0700",
+  "event_type": "flow",
+  "src_ip": "host-ca724077ae",
+  "src_port": 46152,
+  "dest_ip": "10.10.0.10",
+  "dest_port": 775,
+  "proto": "TCP",
+  "flow": {
+   "pkts_toserver": 1,
+   "pkts_toclient": 1,
+   "bytes_toserver": 58,
+   "bytes_toclient": 54,
+   "start": "2026-12-22T15:23:44.906305+0700",
+   "end": "2026-12-22T15:23:44.906306+0700",
+   "age": 0,
+   "state": "closed",
+   "reason": "timeout",
+   "alerted": false
+  }
+ },
+ "alert": {
+  "@timestamp": "2026-12-22T08:23:46.833090+00:00",
+  "event": {
+   "kind": "alert",
+   "dataset": "suricata.flow",
+   "count": 1
+  },
+  "source": {
+   "ip_pseudonym": "host-ca724077ae"
+  },
+  "destination": {
+   "port": 775
+  },
+  "rule": {
+   "name": "portscan"
+  },
+  "threat": {
+   "framework": "MITRE ATT&CK",
+   "technique_id": "T1046",
+   "technique": "Network Service Discovery",
+   "tactic": "Discovery"
+  },
+  "ai": {
+   "model": "rf-flow-onnx",
+   "max_score": 1.0,
+   "top_features": [
+    {
+     "feature": "bytes_up",
+     "value": 58.0,
+     "shap": 0.206
+    },
+    {
+     "feature": "pkts_up",
+     "value": 1.0,
+     "shap": 0.145
+    },
+    {
+     "feature": "bytes_down",
+     "value": 54.0,
+     "shap": 0.127
+    }
+   ]
+  }
+ }
+}

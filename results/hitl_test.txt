@@ -1,0 +1,6 @@
+LULUS skor rendah hanya dicatat
+LULUS skor menengah dieskalasi tanpa blokir
+LULUS analis approve -> blokir
+LULUS analis reject -> rollback
+LULUS whitelist tidak diblokir otomatis
+LULUS whitelist tidak bisa di-approve

@@ -1,0 +1,58 @@
+{
+ "flow": {
+  "portscan": {
+   "tanpa": 1.0,
+   "pad_ringan": 0.0,
+   "pad_sedang": 0.0,
+   "pad_berat": 0.0
+  },
+  "bruteforce": {
+   "tanpa": 1.0,
+   "pad_ringan": 1.0,
+   "pad_sedang": 1.0,
+   "pad_berat": 0.0
+  },
+  "dos": {
+   "tanpa": 1.0,
+   "pad_ringan": 0.0,
+   "pad_sedang": 0.0,
+   "pad_berat": 0.0
+  }
+ },
+ "web": {
+  "tanpa_kutip": {
+   "n": 6,
+   "rasio_terdeteksi": 0.0,
+   "skor": [
+    0.38,
+    0.38,
+    0.14,
+    0.13,
+    0.1,
+    0.07
+   ]
+  },
+  "padding_teks": {
+   "n": 4,
+   "rasio_terdeteksi": 1.0,
+   "skor": [
+    0.88,
+    0.96,
+    0.88,
+    0.96
+   ]
+  },
+  "benign_sulit": {
+   "n": 6,
+   "rasio_terdeteksi": 0.16666666666666666,
+   "skor": [
+    0.0,
+    0.03,
+    0.11,
+    0.25,
+    0.87,
+    0.41
+   ]
+  }
+ }
+}

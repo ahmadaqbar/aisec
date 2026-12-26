@@ -1,0 +1,69 @@
+{"action": "escalate", "src": "host-ca724077ae", "why": "portscan", "score": 1.0, "whitelisted": false, "ticket": 1, "t": 1798269055.6985474}
+{"action": "block", "src": "host-ca724077ae", "why": "portscan", "ttl": 60, "t": 1798269055.934784}
+{"action": "escalate", "src": "host-deb8dfca09", "why": "bruteforce", "score": 0.9933387637138367, "whitelisted": false, "ticket": 2, "t": 1798269060.102511}
+{"action": "block", "src": "host-deb8dfca09", "why": "bruteforce", "ttl": 60, "t": 1798269078.8275483}
+{"action": "escalate", "src": "host-db4e5cbb4c", "why": "dos", "score": 1.0, "whitelisted": false, "ticket": 3, "t": 1798269081.8250487}
+{"action": "block", "src": "host-db4e5cbb4c", "why": "dos", "ttl": 60, "t": 1798269082.1475337}
+{"action": "escalate", "src": "host-b53acae516", "why": "sqli", "score": 0.9999993443489075, "whitelisted": false, "ticket": 4, "t": 1798269092.8935769}
+{"action": "block", "src": "host-b53acae516", "why": "sqli", "ttl": 60, "t": 1798269092.9116204}
+{"action": "escalate", "src": "host-1e001fa0b0", "why": "portscan", "score": 1.0, "whitelisted": false, "ticket": 5, "t": 1798269108.679024}
+{"action": "block", "src": "host-1e001fa0b0", "why": "portscan", "ttl": 60, "t": 1798269108.6949952}
+{"action": "rollback", "src": "host-ca724077ae", "why": "ttl", "dropped_packets": 0, "t": 1798269116.0295997}
+{"action": "escalate", "src": "host-e4461f12d8", "why": "bruteforce", "score": 0.9999799728393555, "whitelisted": false, "ticket": 6, "t": 1798269121.6179461}
+{"action": "block", "src": "host-e4461f12d8", "why": "bruteforce", "ttl": 60, "t": 1798269133.606507}
+{"action": "escalate", "src": "host-1ba2285222", "why": "dos", "score": 1.0, "whitelisted": false, "ticket": 7, "t": 1798269135.2443018}
+{"action": "block", "src": "host-1ba2285222", "why": "dos", "ttl": 60, "t": 1798269135.4185221}
+{"action": "rollback", "src": "host-deb8dfca09", "why": "ttl", "dropped_packets": 0, "t": 1798269139.0536878}
+{"action": "rollback", "src": "host-db4e5cbb4c", "why": "ttl", "dropped_packets": 1797, "t": 1798269143.0696092}
+{"action": "escalate", "src": "host-0ca72aff30", "why": "sqli", "score": 0.9999993443489075, "whitelisted": false, "ticket": 8, "t": 1798269146.9566376}
+{"action": "block", "src": "host-0ca72aff30", "why": "sqli", "ttl": 60, "t": 1798269150.8513606}
+{"action": "rollback", "src": "host-b53acae516", "why": "ttl", "dropped_packets": 9, "t": 1798269153.089684}
+{"action": "escalate", "src": "host-74b95d3ac4", "why": "portscan", "score": 1.0, "whitelisted": false, "ticket": 9, "t": 1798269166.3253043}
+{"action": "block", "src": "host-74b95d3ac4", "why": "portscan", "ttl": 60, "t": 1798269166.3430557}
+{"action": "rollback", "src": "host-1e001fa0b0", "why": "ttl", "dropped_packets": 0, "t": 1798269169.1258237}
+{"action": "escalate", "src": "host-a14cc29a5a", "why": "bruteforce", "score": 0.9999799728393555, "whitelisted": false, "ticket": 10, "t": 1798269171.5407708}
+{"action": "block", "src": "host-a14cc29a5a", "why": "bruteforce", "ttl": 60, "t": 1798269188.3903675}
+{"action": "escalate", "src": "host-3a6936c9ab", "why": "dos", "score": 1.0, "whitelisted": false, "ticket": 11, "t": 1798269189.375856}
+{"action": "block", "src": "host-3a6936c9ab", "why": "dos", "ttl": 60, "t": 1798269189.3953395}
+{"action": "rollback", "src": "host-e4461f12d8", "why": "ttl", "dropped_packets": 0, "t": 1798269194.1495068}
+{"action": "rollback", "src": "host-1ba2285222", "why": "ttl", "dropped_packets": 2627, "t": 1798269196.1695633}
+{"action": "escalate", "src": "host-85df437792", "why": "sqli", "score": 0.9999993443489075, "whitelisted": false, "ticket": 12, "t": 1798269199.1023006}
+{"action": "block", "src": "host-85df437792", "why": "sqli", "ttl": 60, "t": 1798269199.139104}
+{"action": "rollback", "src": "host-0ca72aff30", "why": "ttl", "dropped_packets": 6, "t": 1798269211.1817045}
+{"action": "escalate", "src": "host-e11ebf0edf", "why": "portscan", "score": 1.0, "whitelisted": false, "ticket": 13, "t": 1798269217.248518}
+{"action": "block", "src": "host-e11ebf0edf", "why": "portscan", "ttl": 60, "t": 1798269217.2676175}
+{"action": "rollback", "src": "host-74b95d3ac4", "why": "ttl", "dropped_packets": 0, "t": 1798269227.2256656}
+{"action": "escalate", "src": "host-51a849be4c", "why": "bruteforce", "score": 0.9999799728393555, "whitelisted": false, "ticket": 14, "t": 1798269229.2035837}
+{"action": "escalate", "src": "host-40015e997b", "why": "dos", "score": 1.0, "whitelisted": false, "ticket": 15, "t": 1798269244.135809}
+{"action": "block", "src": "host-40015e997b", "why": "dos", "ttl": 60, "t": 1798269244.1547728}
+{"action": "rollback", "src": "host-a14cc29a5a", "why": "ttl", "dropped_packets": 0, "t": 1798269249.2535765}
+{"action": "rollback", "src": "host-3a6936c9ab", "why": "ttl", "dropped_packets": 1175, "t": 1798269250.277678}
+{"action": "escalate", "src": "host-eff6d4c26e", "why": "sqli", "score": 0.9999993443489075, "whitelisted": false, "ticket": 16, "t": 1798269254.0658267}
+{"action": "block", "src": "host-eff6d4c26e", "why": "sqli", "ttl": 60, "t": 1798269254.0822253}
+{"action": "rollback", "src": "host-85df437792", "why": "ttl", "dropped_packets": 12, "t": 1798269259.2937562}
+{"action": "escalate", "src": "host-44dbb9e900", "why": "portscan", "score": 1.0, "whitelisted": false, "ticket": 17, "t": 1798269273.0151985}
+{"action": "block", "src": "host-44dbb9e900", "why": "portscan", "ttl": 60, "t": 1798269273.035307}
+{"action": "rollback", "src": "host-e11ebf0edf", "why": "ttl", "dropped_packets": 0, "t": 1798269277.3456717}
+{"action": "escalate", "src": "host-5435e2675d", "why": "bruteforce", "score": 0.9968563318252563, "whitelisted": false, "ticket": 18, "t": 1798269280.6504796}
+{"action": "block", "src": "host-5435e2675d", "why": "bruteforce", "ttl": 60, "t": 1798269297.9283085}
+{"action": "escalate", "src": "host-5efe7aba47", "why": "dos", "score": 1.0, "whitelisted": false, "ticket": 19, "t": 1798269299.8871922}
+{"action": "block", "src": "host-5efe7aba47", "why": "dos", "ttl": 60, "t": 1798269299.9083378}
+{"action": "rollback", "src": "host-40015e997b", "why": "ttl", "dropped_packets": 1138, "t": 1798269304.3735108}
+{"action": "escalate", "src": "host-d31d451100", "why": "sqli", "score": 0.9999993443489075, "whitelisted": false, "ticket": 20, "t": 1798269308.3767295}
+{"action": "block", "src": "host-d31d451100", "why": "sqli", "ttl": 60, "t": 1798269309.8920684}
+{"action": "rollback", "src": "host-eff6d4c26e", "why": "ttl", "dropped_packets": 12, "t": 1798269314.401638}
+{"action": "rollback", "src": "host-44dbb9e900", "why": "ttl", "dropped_packets": 0, "t": 1798269333.4297254}
+{"action": "escalate", "src": "host-f9c3ae0538", "why": "portscan", "score": 0.9783333539962769, "whitelisted": false, "ticket": 21, "t": 1798269333.7697406}
+{"action": "block", "src": "host-f9c3ae0538", "why": "portscan", "ttl": 60, "t": 1798269355.6812234}
+{"action": "rollback", "src": "host-5435e2675d", "why": "ttl", "dropped_packets": 0, "t": 1798269358.4576201}
+{"action": "rollback", "src": "host-5efe7aba47", "why": "ttl", "dropped_packets": 988, "t": 1798269360.477721}
+{"action": "rollback", "src": "host-d31d451100", "why": "ttl", "dropped_packets": 12, "t": 1798269370.4895256}
+{"action": "escalate", "src": "host-7411a9bda6", "why": "bruteforce", "score": 0.6901986598968506, "whitelisted": false, "ticket": 22, "t": 1798269371.6280096}
+{"action": "rollback", "src": "host-f9c3ae0538", "why": "ttl", "dropped_packets": 3, "t": 1798269416.5337873}
+{"action": "escalate", "src": "host-4e7c749d26", "why": "dos", "score": 1.0, "whitelisted": false, "ticket": 23, "t": 1798269420.440404}
+{"action": "block", "src": "host-4e7c749d26", "why": "dos", "ttl": 60, "t": 1798269422.4046369}
+{"action": "escalate", "src": "host-7fe86bfb5b", "why": "sqli", "score": 0.9599993824958801, "whitelisted": false, "ticket": 24, "t": 1798269444.0054843}
+{"action": "block", "src": "host-7fe86bfb5b", "why": "sqli", "ttl": 60, "t": 1798269456.7950087}
+{"action": "escalate", "src": "host-b52b2a5ce9", "why": "portscan", "score": 1.0, "whitelisted": true, "ticket": 25, "t": 1798269471.1979825}
+{"action": "rollback", "src": "host-4e7c749d26", "why": "ttl", "dropped_packets": 77, "t": 1798269482.5697138}
+{"action": "rollback", "src": "host-7fe86bfb5b", "why": "ttl", "dropped_packets": 3, "t": 1798269517.585661}

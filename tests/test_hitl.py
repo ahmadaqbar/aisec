@@ -18,3 +18,5 @@ a=[ev("10.10.0.5",0.99) for _ in range(5)]
 check("whitelist tidak diblokir otomatis", "block" not in a and "10.10.0.5" not in rules())
 tid=c.get("/tickets").json()[1]["id"]
 check("whitelist tidak bisa di-approve", not c.post(f"/tickets/{tid}/approve").json()["ok"])
+b=[ev("10.10.0.201",0.99) for _ in range(3)]; tid=c.get("/tickets").json()[-1]["id"]
+check("analis menolak blokir otomatis -> tidak langsung diblokir lagi", b[-1]=="block" and c.post(f"/tickets/{tid}/reject").json()["ok"] and ev("10.10.0.201",0.99)=="escalate" and "10.10.0.201" not in rules())

@@ -56,6 +56,8 @@ Selama uji berjalan, dari terminal lain di folder yang sama (jalankan `source la
 
 Keputusan analis: `POST /tickets/{id}/approve` atau `/reject` dengan header yang sama. Token dikirim lewat stdin agar tidak tampak di daftar proses.
 
+Status tiket: `pending` (menunggu analis), `auto_blocked` (diblokir otomatis), `released` (blokir otomatis berakhir), `approved`, dan `rejected`.
+
 ## Rahasia
 Tidak ada kunci bawaan; `.env` tidak dilacak git. Bukti historis di `results/` dibuat dengan kunci lama yang sudah publik, sehingga pseudonimnya dapat dibalik; isinya hanya IP lab sintetis. Untuk menganalisis ulang data itu: `PSEUDO_KEY=ganti-kunci-lab`.
 
@@ -68,7 +70,7 @@ Tidak ada kunci bawaan; `.env` tidak dilacak git. Bukti historis di `results/` d
 ## Struktur
 - `lab/`   topologi, generator trafik, perekaman, uji live, analisis, pembersihan
 - `src/`   fitur, pelatihan, inferensi, SIEM, SOAR, collector, adversarial
-- `tests/` uji collector, SOAR, keutuhan bukti, dan HITL
+- `tests/` uji collector, SOAR, SIEM, keutuhan bukti, dan HITL
 - `models/`, `results/` model dan bukti historis (EVE JSON, log SOAR, metrik, dasbor)
 - `replications/` hasil eksperimen ulang, terpisah dari bukti historis
 - `paper/` sumber LaTeX (`IEEEtran.cls` disertakan) dan `paper.pdf`

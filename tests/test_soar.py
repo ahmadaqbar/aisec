@@ -84,3 +84,29 @@ def test_state_rusak_tidak_menggagalkan_start(boot):
     s = boot(); crash(s); (s.dir/"state.json").write_text("{"); assert boot().ev("10.9.0.1",.7)=="escalate"
 def test_state_hanya_dapat_dibaca_pemilik(boot):
     s = boot(); assert stat.S_IMODE(os.stat(s.dir/"state.json").st_mode)==0o600
+# --- C6, C7, C8 ---
+def ev(s, ip, sc, label): return s.c.post("/event", json={"ip":ip,"score":sc,"label":label}).json()["action"]
+def tk(s): return [(t["id"],t["label"],t["status"]) for t in s.c.get("/tickets").json()]
+def test_reject_tidak_langsung_diblokir_lagi(boot):
+    s = boot(); [s.ev("10.9.0.1") for _ in range(3)]; assert s.c.post("/tickets/1/reject").json()["ok"] and s.fw.rules==[]
+    assert [s.ev("10.9.0.1") for _ in range(3)]==["escalate","escalate","block"]     # butuh tiga event baru, sesuai kebijakan
+def test_tiket_per_jenis_serangan(boot):
+    s = boot(); [ev(s,"10.9.0.1",.7,l) for l in ("portscan","portscan","sqli","portscan")]
+    assert tk(s)==[(1,"portscan","pending"),(2,"sqli","pending")]
+def test_tiket_baru_setelah_ditolak(boot):
+    s = boot(); s.ev("10.9.0.1",.7); s.c.post("/tickets/1/reject"); [s.ev("10.9.0.1",.7) for _ in range(5)]
+    assert tk(s)==[(1,"portscan","rejected"),(2,"portscan","pending")]
+def test_status_tiket_mengikuti_blokir(boot):
+    s = boot(ttl=1); [s.ev("10.9.0.1") for _ in range(3)]; assert tk(s)==[(1,"portscan","auto_blocked")]
+    time.sleep(3); assert tk(s)==[(1,"portscan","released")]
+def test_status_setelah_restart_melewati_ttl(boot):
+    s = boot(ttl=1); [s.ev("10.9.0.1") for _ in range(3)]; crash(s); time.sleep(1.2); n = boot(ttl=1); time.sleep(1.5)
+    assert tk(n)==[(1,"portscan","released")]
+def test_approve_lalu_ttl_tetap_approved(boot):
+    s = boot(ttl=1); s.ev("10.9.0.1",.7); s.c.post("/tickets/1/approve"); assert s.fw.ips()==["10.9.0.1"]; time.sleep(3)
+    assert tk(s)==[(1,"portscan","approved")] and s.fw.rules==[]
+def test_state_format_lama_terbaca(boot):
+    s = boot(); crash(s); (s.dir/"state.json").write_text(json.dumps({"blocked":{},"tickets":{"10.9.0.1":{"id":1,"label":"dos","score":.7,"status":"pending","whitelisted":False}}}))
+    n = boot(); assert tk(n)==[(1,"dos","pending")] and n.c.post("/tickets/1/approve").json()["ok"] and n.fw.ips()==["10.9.0.1"]
+def test_daftar_tiket_tidak_memuat_ip(boot):
+    s = boot(); s.ev("10.9.0.1",.7); assert "10.9.0.1" not in s.c.get("/tickets").text

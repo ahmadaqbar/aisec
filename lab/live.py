@@ -8,6 +8,13 @@ os.chdir(R); os.makedirs("results/live", exist_ok=True)
 NS = ["ip","netns","exec","victim"]; env = {**os.environ,"PYTHONPATH":R+"/src"}
 procs = [subprocess.Popen(NS+["python3","-m","uvicorn",f"{m}:app","--port",str(p),"--log-level","warning"], env=env, stdout=open(f"results/live/{m}.log","w"), stderr=subprocess.STDOUT)
          for m,p in [("inference",9000),("siem",9001),("soar",9002)]]
+def ready(port):
+    """Tunggu layanan menjawab (kode HTTP apa pun), agar waktu start tidak ikut terhitung sebagai MTTD."""
+    for _ in range(120):
+        if subprocess.run(NS+["curl","-s","-o","/dev/null","-m","2",f"http://127.0.0.1:{port}/"]).returncode==0: return
+        time.sleep(.5)
+    [p.terminate() for p in procs]; sys.exit(f"Layanan port {port} tidak siap; lihat results/live/*.log")
+for port in (9000,9001,9002): ready(port)
 s = sensor(R+"/results/live/sensor"); time.sleep(6)
 open("results/live/sensor/eve.json","a").close()
 procs.append(subprocess.Popen(NS+["python3","src/collector.py","results/live/sensor/eve.json"], env=env, stderr=open("results/live/collector.log","w")))

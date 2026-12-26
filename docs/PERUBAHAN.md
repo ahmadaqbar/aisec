@@ -74,3 +74,23 @@ Tidak ada angka hasil utama yang diubah. Naskah sebelum koreksi ada di riwayat g
 | IV-G, IV-H, V | Keterbatasan belum lengkap | Kunci lama yang publik, API tanpa token, muatan HTTP yang tidak diperiksa, status perbaikan |
 
 Masih harus diisi penulis: nama dan NIM, universitas, tautan video.
+
+## Kelompok 5: tiket analis dan SIEM
+
+Ambang, syarat tiga event dalam 30 detik, TTL, dan whitelist tidak diubah. Pemutaran ulang 19.109 event historis memberi urutan aksi SOAR yang identik pada kode lama dan baru.
+
+| File | Masalah awal | Solusi |
+|---|---|---|
+| `src/soar.py` (C6) | Setelah analis menolak, satu event berikutnya langsung memblokir lagi | Penolakan mengosongkan hitungan; blokir ulang butuh tiga event baru |
+| `src/soar.py` (C7) | Satu IP hanya mendapat satu tiket selamanya | Satu tiket terbuka per (IP, jenis serangan); tiket baru dibuat setelah tiket lama selesai |
+| `src/soar.py` (C8) | Tiket tetap `pending` walau sudah diblokir otomatis | Status `auto_blocked`, lalu `released` saat blokir berakhir; state lama tetap terbaca |
+| `src/siem.py` (C9) | Permintaan paralel kehilangan hitungan | Baca-ubah-tulis dikunci |
+| `src/siem.py` (C10) | Dasbor hanya menampilkan 14 alert | Semua alert ditampilkan |
+| `src/siem.py` (S5) | Teks alert dirender sebagai HTML | Seluruh teks di-escape; alert cacat ditolak dengan 422 |
+| `lab/live.py` | Uji live menunggu 6 detik tetap; pada container yang baru menyala, inferensi belum siap dan MTTD satu port scan ikut naik | Menunggu ketiga layanan menjawab sebelum trafik dimulai |
+| `tests/test_siem.py`, `tests/test_soar.py`, `tests/test_hitl.py` | Perilaku di atas belum diuji | 15 tes baru dan satu pemeriksaan HITL dengan iptables nyata |
+
+Risiko tersisa:
+- Penolakan bukan pengecualian permanen: sumber yang terus mengirim event berskor tinggi akan diblokir lagi setelah tiga event.
+- Tiket mencatat keputusan, tetapi bukan identitas analis; semua analis memakai satu token.
+- SIEM dan inferensi masih tanpa token dan hanya terikat pada localhost.

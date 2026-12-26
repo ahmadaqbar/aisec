@@ -1,0 +1,486 @@
+[
+ {
+  "ip": "10.10.0.121",
+  "label": "portscan",
+  "slow": false,
+  "white": false,
+  "start": 1798265689.2936797,
+  "end": 1798265689.573125,
+  "events": 561,
+  "detected_events": 561,
+  "mttd": 2.5054006576538086,
+  "mttr": 0.03647804260253906,
+  "t_to_block": 2.5418787002563477,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.122",
+  "label": "bruteforce",
+  "slow": false,
+  "white": false,
+  "start": 1798265692.579325,
+  "end": 1798265712.6823475,
+  "events": 9,
+  "detected_events": 9,
+  "mttd": 8.395716667175293,
+  "mttr": 15.812321424484253,
+  "t_to_block": 24.208038091659546,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "bruteforce"
+  ]
+ },
+ {
+  "ip": "10.10.0.123",
+  "label": "dos",
+  "slow": false,
+  "white": false,
+  "start": 1798265715.6881988,
+  "end": 1798265723.7894595,
+  "events": 2578,
+  "detected_events": 2578,
+  "mttd": 2.0901057720184326,
+  "mttr": 0.04221081733703613,
+  "t_to_block": 2.1323165893554688,
+  "blocked": true,
+  "dropped": 1892,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.124",
+  "label": "sqli",
+  "slow": false,
+  "white": false,
+  "start": 1798265726.7949715,
+  "end": 1798265739.4571624,
+  "events": 15,
+  "detected_events": 6,
+  "mttd": 2.049525260925293,
+  "mttr": 0.013777971267700195,
+  "t_to_block": 2.063303232192993,
+  "blocked": true,
+  "dropped": 9,
+  "rolled_back": true,
+  "classes": [
+   "sqli"
+  ]
+ },
+ {
+  "ip": "10.10.0.125",
+  "label": "portscan",
+  "slow": false,
+  "white": false,
+  "start": 1798265742.4638786,
+  "end": 1798265742.7454996,
+  "events": 330,
+  "detected_events": 330,
+  "mttd": 2.1004638671875,
+  "mttr": 0.020201444625854492,
+  "t_to_block": 2.1206653118133545,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.126",
+  "label": "bruteforce",
+  "slow": false,
+  "white": false,
+  "start": 1798265745.7505527,
+  "end": 1798265765.868156,
+  "events": 5,
+  "detected_events": 5,
+  "mttd": 9.859956979751587,
+  "mttr": 14.953859806060791,
+  "t_to_block": 24.813816785812378,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "bruteforce"
+  ]
+ },
+ {
+  "ip": "10.10.0.127",
+  "label": "dos",
+  "slow": false,
+  "white": false,
+  "start": 1798265768.8729815,
+  "end": 1798265776.979865,
+  "events": 3812,
+  "detected_events": 3812,
+  "mttd": 1.5753810405731201,
+  "mttr": 0.13230085372924805,
+  "t_to_block": 1.7076818943023682,
+  "blocked": true,
+  "dropped": 2999,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.128",
+  "label": "sqli",
+  "slow": false,
+  "white": false,
+  "start": 1798265779.9849515,
+  "end": 1798265794.6438727,
+  "events": 35,
+  "detected_events": 16,
+  "mttd": 2.088031768798828,
+  "mttr": 2.4603817462921143,
+  "t_to_block": 4.548413515090942,
+  "blocked": true,
+  "dropped": 9,
+  "rolled_back": true,
+  "classes": [
+   "sqli"
+  ]
+ },
+ {
+  "ip": "10.10.0.129",
+  "label": "portscan",
+  "slow": false,
+  "white": false,
+  "start": 1798265797.64977,
+  "end": 1798265797.9324002,
+  "events": 458,
+  "detected_events": 458,
+  "mttd": 3.0385324954986572,
+  "mttr": 0.020558595657348633,
+  "t_to_block": 3.059091091156006,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.130",
+  "label": "bruteforce",
+  "slow": false,
+  "white": false,
+  "start": 1798265800.9394093,
+  "end": 1798265821.0560343,
+  "events": 6,
+  "detected_events": 6,
+  "mttd": 10.450939655303955,
+  "mttr": 13.957005262374878,
+  "t_to_block": 24.407944917678833,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "bruteforce"
+  ]
+ },
+ {
+  "ip": "10.10.0.131",
+  "label": "dos",
+  "slow": false,
+  "white": false,
+  "start": 1798265824.0626788,
+  "end": 1798265832.2202122,
+  "events": 1550,
+  "detected_events": 1550,
+  "mttd": 2.2722129821777344,
+  "mttr": 0.0205841064453125,
+  "t_to_block": 2.292797088623047,
+  "blocked": true,
+  "dropped": 1106,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.132",
+  "label": "sqli",
+  "slow": false,
+  "white": false,
+  "start": 1798265835.2262568,
+  "end": 1798265850.2525752,
+  "events": 18,
+  "detected_events": 9,
+  "mttd": 0.20969915390014648,
+  "mttr": 1.5471420288085938,
+  "t_to_block": 1.7568411827087402,
+  "blocked": true,
+  "dropped": 12,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "sqli"
+  ]
+ },
+ {
+  "ip": "10.10.0.133",
+  "label": "portscan",
+  "slow": false,
+  "white": false,
+  "start": 1798265853.2591941,
+  "end": 1798265853.5368717,
+  "events": 408,
+  "detected_events": 408,
+  "mttd": 1.9111199378967285,
+  "mttr": 0.016553163528442383,
+  "t_to_block": 1.927673101425171,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.134",
+  "label": "bruteforce",
+  "slow": false,
+  "white": false,
+  "start": 1798265856.5429692,
+  "end": 1798265876.6352932,
+  "events": 6,
+  "detected_events": 6,
+  "mttd": 9.644404411315918,
+  "mttr": 10.969873666763306,
+  "t_to_block": 20.614278078079224,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "bruteforce"
+  ]
+ },
+ {
+  "ip": "10.10.0.135",
+  "label": "dos",
+  "slow": false,
+  "white": false,
+  "start": 1798265879.6417465,
+  "end": 1798265887.7528934,
+  "events": 1554,
+  "detected_events": 1554,
+  "mttd": 1.4675259590148926,
+  "mttr": 0.029672622680664062,
+  "t_to_block": 1.4971985816955566,
+  "blocked": true,
+  "dropped": 1263,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.136",
+  "label": "sqli",
+  "slow": false,
+  "white": false,
+  "start": 1798265890.7593932,
+  "end": 1798265905.6754484,
+  "events": 12,
+  "detected_events": 5,
+  "mttd": 0.8681337833404541,
+  "mttr": 0.19196200370788574,
+  "t_to_block": 1.0600957870483398,
+  "blocked": true,
+  "dropped": 12,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "sqli"
+  ]
+ },
+ {
+  "ip": "10.10.0.137",
+  "label": "portscan",
+  "slow": false,
+  "white": false,
+  "start": 1798265908.6812973,
+  "end": 1798265908.965807,
+  "events": 526,
+  "detected_events": 526,
+  "mttd": 1.2717978954315186,
+  "mttr": 0.019034385681152344,
+  "t_to_block": 1.290832281112671,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.138",
+  "label": "bruteforce",
+  "slow": false,
+  "white": false,
+  "start": 1798265911.9720402,
+  "end": 1798265932.0829225,
+  "events": 8,
+  "detected_events": 8,
+  "mttd": 3.2689366340637207,
+  "mttr": 16.707143545150757,
+  "t_to_block": 19.976080179214478,
+  "blocked": true,
+  "dropped": 0,
+  "rolled_back": true,
+  "classes": [
+   "bruteforce"
+  ]
+ },
+ {
+  "ip": "10.10.0.139",
+  "label": "dos",
+  "slow": false,
+  "white": false,
+  "start": 1798265935.088958,
+  "end": 1798265943.2083874,
+  "events": 1555,
+  "detected_events": 1555,
+  "mttd": 2.615309238433838,
+  "mttr": 0.17453289031982422,
+  "t_to_block": 2.789842128753662,
+  "blocked": true,
+  "dropped": 1012,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.140",
+  "label": "sqli",
+  "slow": false,
+  "white": false,
+  "start": 1798265946.215251,
+  "end": 1798265958.5165575,
+  "events": 13,
+  "detected_events": 5,
+  "mttd": 0.4213857650756836,
+  "mttr": 1.6605806350708008,
+  "t_to_block": 2.0819664001464844,
+  "blocked": true,
+  "dropped": 9,
+  "rolled_back": true,
+  "classes": [
+   "sqli"
+  ]
+ },
+ {
+  "ip": "10.10.0.141",
+  "label": "portscan",
+  "slow": true,
+  "white": false,
+  "start": 1798265961.523157,
+  "end": 1798265997.786273,
+  "events": 16,
+  "detected_events": 16,
+  "mttd": 4.192776918411255,
+  "mttr": 4.990128993988037,
+  "t_to_block": 9.182905912399292,
+  "blocked": true,
+  "dropped": 11,
+  "rolled_back": true,
+  "classes": [
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.142",
+  "label": "bruteforce",
+  "slow": true,
+  "white": false,
+  "start": 1798266000.791594,
+  "end": 1798266047.8855803,
+  "events": 5,
+  "detected_events": 5,
+  "mttd": 7.859544277191162,
+  "mttr": null,
+  "t_to_block": null,
+  "blocked": false,
+  "dropped": null,
+  "rolled_back": false,
+  "classes": [
+   "bruteforce"
+  ]
+ },
+ {
+  "ip": "10.10.0.143",
+  "label": "dos",
+  "slow": true,
+  "white": false,
+  "start": 1798266050.8926566,
+  "end": 1798266071.0437028,
+  "events": 100,
+  "detected_events": 100,
+  "mttd": 4.521950960159302,
+  "mttr": 1.0091650485992432,
+  "t_to_block": 5.531116008758545,
+  "blocked": true,
+  "dropped": 72,
+  "rolled_back": true,
+  "classes": [
+   "dos",
+   "portscan"
+  ]
+ },
+ {
+  "ip": "10.10.0.144",
+  "label": "sqli",
+  "slow": true,
+  "white": false,
+  "start": 1798266074.0496619,
+  "end": 1798266099.2542937,
+  "events": 13,
+  "detected_events": 5,
+  "mttd": 2.9191770553588867,
+  "mttr": 12.844638586044312,
+  "t_to_block": 15.763815641403198,
+  "blocked": true,
+  "dropped": 3,
+  "rolled_back": true,
+  "classes": [
+   "sqli"
+  ]
+ },
+ {
+  "ip": "10.10.0.5",
+  "label": "portscan",
+  "slow": false,
+  "white": true,
+  "start": 1798266102.260934,
+  "end": 1798266102.543718,
+  "events": 478,
+  "detected_events": 478,
+  "mttd": 1.8654999732971191,
+  "mttr": null,
+  "t_to_block": null,
+  "blocked": false,
+  "dropped": null,
+  "rolled_back": false,
+  "classes": [
+   "portscan"
+  ]
+ }
+]

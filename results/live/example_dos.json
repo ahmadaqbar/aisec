@@ -1,0 +1,67 @@
+{
+ "raw": {
+  "timestamp": "2026-12-22T15:24:13.412727+0700",
+  "event_type": "flow",
+  "src_ip": "host-db4e5cbb4c",
+  "src_port": 2558,
+  "dest_ip": "10.10.0.10",
+  "dest_port": 80,
+  "proto": "TCP",
+  "flow": {
+   "pkts_toserver": 2,
+   "pkts_toclient": 1,
+   "bytes_toserver": 108,
+   "bytes_toclient": 58,
+   "start": "2026-12-22T15:24:11.852755+0700",
+   "end": "2026-12-22T15:24:11.852773+0700",
+   "age": 0,
+   "state": "closed",
+   "reason": "timeout",
+   "alerted": false
+  }
+ },
+ "alert": {
+  "@timestamp": "2026-12-22T08:24:13.449399+00:00",
+  "event": {
+   "kind": "alert",
+   "dataset": "suricata.flow",
+   "count": 1
+  },
+  "source": {
+   "ip_pseudonym": "host-db4e5cbb4c"
+  },
+  "destination": {
+   "port": 80
+  },
+  "rule": {
+   "name": "dos"
+  },
+  "threat": {
+   "framework": "MITRE ATT&CK",
+   "technique_id": "T1499.001",
+   "technique": "Endpoint DoS: OS Exhaustion Flood",
+   "tactic": "Impact"
+  },
+  "ai": {
+   "model": "rf-flow-onnx",
+   "max_score": 1.0,
+   "top_features": [
+    {
+     "feature": "bytes_down",
+     "value": 58.0,
+     "shap": 0.166
+    },
+    {
+     "feature": "small10",
+     "value": 1.0,
+     "shap": 0.149
+    },
+    {
+     "feature": "bytes_up",
+     "value": 108.0,
+     "shap": 0.106
+    }
+   ]
+  }
+ }
+}

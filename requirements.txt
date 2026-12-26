@@ -1,0 +1,12 @@
+scikit-learn==1.9.1
+onnxruntime==1.29.0
+shap==0.54.1
+skl2onnx
+fastapi
+uvicorn
+numpy
+pandas
+matplotlib
+joblib
+requests
+httpx

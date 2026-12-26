@@ -1,0 +1,13 @@
+# keluaran eksperimen baru (results/ dan models/ historis tetap dilacak)
+runs/
+# sisa alat dan cache
+hydra.restore
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# rahasia lokal
+.env
+*.key
+*.pem

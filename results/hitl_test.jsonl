@@ -1,0 +1,6 @@
+{"action": "escalate", "src": "host-f7a4826a2d", "why": "portscan", "score": 0.7, "whitelisted": false, "ticket": 1, "t": 1797928518.9423194}
+{"action": "block", "src": "host-f7a4826a2d", "why": "analyst", "ttl": 60, "t": 1797928518.9608448}
+{"action": "hitl_approve", "src": "host-f7a4826a2d", "ticket": 1, "t": 1797928518.9609792}
+{"action": "rollback", "src": "host-f7a4826a2d", "why": "analyst", "dropped_packets": 0, "t": 1797928518.9810965}
+{"action": "hitl_reject", "src": "host-f7a4826a2d", "ticket": 1, "t": 1797928518.9811733}
+{"action": "escalate", "src": "host-b52b2a5ce9", "why": "portscan", "score": 0.99, "whitelisted": true, "ticket": 2, "t": 1797928518.9854562}

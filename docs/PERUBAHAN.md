@@ -94,3 +94,11 @@ Risiko tersisa:
 - Penolakan bukan pengecualian permanen: sumber yang terus mengirim event berskor tinggi akan diblokir lagi setelah tiga event.
 - Tiket mencatat keputusan, tetapi bukan identitas analis; semua analis memakai satu token.
 - SIEM dan inferensi masih tanpa token dan hanya terikat pada localhost.
+
+## Persiapan demo
+
+| File | Masalah awal | Solusi |
+|---|---|---|
+| `lab/setup.sh` | Dengan umask 0000 (misalnya lewat `docker exec`), sshd korban menolak start sehingga brute force tidak muncul | Izin `/run/sshd` ditetapkan 755 |
+| `.gitattributes` | Clone di Windows dapat mengubah akhir baris; skrip `.sh` rusak dan checksum bukti berubah | Konversi akhir baris dimatikan |
+| `paper/paper.tex`, `paper/paper.pdf` | Universitas masih placeholder | Diisi |

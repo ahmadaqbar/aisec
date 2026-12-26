@@ -16,5 +16,5 @@ ip -n atk addr add 10.10.0.100/24 dev eth0
 command -v ethtool >/dev/null && for n in victim client atk; do ip netns exec $n ethtool -K eth0 gro off gso off tso off >/dev/null 2>&1 || true; done
 id labuser >/dev/null 2>&1 || useradd -m labuser
 echo 'labuser:S3cure!Lab' | chpasswd
-mkdir -p /run/sshd; ssh-keygen -A >/dev/null
+install -d -m 755 /run/sshd; ssh-keygen -A >/dev/null
 ip netns exec victim /usr/sbin/sshd -p 22 -o PasswordAuthentication=yes -o UseDNS=no -o MaxStartups=100 -o PidFile=/tmp/lab_sshd.pid

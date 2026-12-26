@@ -59,3 +59,18 @@ Risiko tersisa:
 - `SYS_ADMIN` adalah hak besar; container ini bukan batas keamanan untuk kode yang tidak dipercaya.
 - Versi paket apt (Suricata, Nmap, dan lainnya) mengikuti repositori Ubuntu 24.04 dan tidak dikunci.
 - `apparmor=unconfined` ditetapkan berdasarkan perilaku profil bawaan Docker; host pengujian tidak memakai AppArmor.
+
+## Kelompok 4: koreksi paper
+
+Tidak ada angka hasil utama yang diubah. Naskah sebelum koreksi ada di riwayat git (commit `50958d6`).
+
+| Bagian | Masalah awal | Koreksi |
+|---|---|---|
+| Abstrak, III-B, IV-A | Duplikasi URL latih-uji tidak disebut | 1.827/1.827 URL benign dan 87/101 URL SQLi uji ada di data latih; dinyatakan sebagai batasan skor HTTP |
+| III-C | "Setiap eskalasi membuat tiket" | Hanya eskalasi pertama per sumber |
+| IV-A | 3 flow SQLi yang memicu alert tidak dijelaskan; MTTD dianggap hanya karena sensor | Selisih 13.989 dan 13.986 dijelaskan; antrean collector sampai 8,1 s disebut |
+| IV-D | "Satu sumber SYN flood" salah kelas; dampak blokir tidak dirinci | Enam dari enam sumber, 73% event; blokir terlambat untuk port scan dan sebagian besar brute force cepat |
+| IV-F (baru) | Kestabilan hasil belum diuji | Tabel IX: lima uji ulang, termasuk satu false positive |
+| IV-G, IV-H, V | Keterbatasan belum lengkap | Kunci lama yang publik, API tanpa token, muatan HTTP yang tidak diperiksa, status perbaikan |
+
+Masih harus diisi penulis: nama dan NIM, universitas, tautan video.

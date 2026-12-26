@@ -7,4 +7,4 @@
 |3:00-5:30|`tail -f results/live/soar.jsonl`; `ip netns exec victim iptables -L -n -v`|Port scan, brute force, SYN flood, SQLi: eskalasi, blokir, rollback TTL|Anggota 2|
 |5:30-6:30|Dasbor SIEM|Korelasi, MITRE ATT&CK, kontributor SHAP|Anggota 3|
 |6:30-7:15|`ip netns exec victim python3 tests/test_hitl.py`|HITL dan whitelist|Anggota 3|
-|7:15-8:45|Tabel VII dan VIII|Hasil jujur: brute force lambat lolos, evasion padding, SQLi tanpa kutip, UU PDP|Semua|
+|7:15-8:45|Tabel VII, VIII, dan IX|Hasil jujur: brute force lambat lolos, blokir terlambat untuk port scan, satu false positive saat uji ulang, evasion padding, SQLi tanpa kutip, UU PDP|Semua|

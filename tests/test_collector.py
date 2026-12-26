@@ -5,18 +5,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get("COLLECTOR_SRC", os.path.join(ROOT, "src"))
+TOKEN = "token-uji-collector"
 PORTS = {"INFER_URL":9000, "SIEM_URL":9001, "SOAR_URL":9002}   # port tetap: collector versi lama tidak dapat dikonfigurasi
 
 class Stub:
     """Satu layanan tiruan yang mencatat semua permintaan."""
     def __init__(self, port, reply):
-        self.got, self.port, self.reply, self.fail, self.delay, self.srv = [], port, reply, 0, 0, None
+        self.got, self.port, self.reply, self.fail, self.auth, self.srv = [], port, reply, 0, [], None
     def start(self):
         me = self
         class H(BaseHTTPRequestHandler):
             def do_POST(self):
                 b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); me.got.append(b)
-                code = 500 if me.fail else 200; me.fail = max(0, me.fail-1)
+                me.auth.append(self.headers.get("Authorization"))
+                code = getattr(me,"code",500) if me.fail else 200; me.fail = max(0, me.fail-1)
                 out = json.dumps(me.reply(b)).encode()
                 self.send_response(code); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
             def log_message(self, *a): pass
@@ -41,7 +43,7 @@ class Env:
         with open(self.eve, "a") as f:
             for e in ev: f.write(e if isinstance(e, str) else json.dumps(e)+"\n")
     def start(self):
-        env = {**os.environ, "PYTHONPATH":SRC, **{k:f"http://127.0.0.1:{v}" for k,v in PORTS.items()}}
+        env = {**os.environ, "PYTHONPATH":SRC, "SOAR_TOKEN":TOKEN, "PSEUDO_KEY":"kunci-uji-collector", **{k:f"http://127.0.0.1:{v}" for k,v in PORTS.items()}}
         self.p = subprocess.Popen([sys.executable, SRC+"/collector.py", str(self.eve)], cwd=self.d, env=env, stderr=subprocess.DEVNULL)
     def kill(self, sig=signal.SIGKILL):
         self.p.send_signal(sig); self.p.wait(10)
@@ -84,6 +86,19 @@ def test_5xx_sesaat_diulang(env):
 def test_5xx_menetap_dicatat_dan_lanjut(env):
     env.siem.fail = 4; env.add(flow(1), flow(2)); env.start()
     assert env.wait(1) == 1 and [e["error"] for e in env.errors()] == ["Rejected"]
+
+# --- S2: token SOAR ---
+def test_token_hanya_dikirim_ke_soar(env):
+    env.add(flow(1)); env.start(); env.wait(1)
+    assert env.soar.auth == ["Bearer "+TOKEN] and set(env.siem.auth+env.inf.auth) == {None}
+def test_token_ditolak_event_menunggu(env):
+    env.soar.code = 401; env.soar.fail = 6; env.add(flow(1)); env.start(); time.sleep(2)
+    assert env.events() == [] and env.errors() == [] and env.p.poll() is None
+@pytest.mark.parametrize("k", ["SOAR_TOKEN","PSEUDO_KEY"])
+def test_tanpa_rahasia_menolak_start(env, k, monkeypatch):
+    r = subprocess.run([sys.executable, SRC+"/collector.py", str(env.eve)], cwd=env.d, capture_output=True, text=True, timeout=20,
+                       env={**os.environ, "PYTHONPATH":SRC, "SOAR_TOKEN":"x"*20, "PSEUDO_KEY":"y"*20, k:""})
+    assert r.returncode != 0 and k in r.stderr
 
 # --- C3: restart ---
 def test_restart_tidak_mengulang(env):

@@ -24,3 +24,24 @@ Risiko tersisa:
 - Kapasitas collector sekitar 250 event/s (serial). Saat SYN flood terbentuk antrean 8-14 s; ini sifat kode asli dan belum diubah.
 
 Hasil uji: `replications/README.md`.
+
+## Kelompok 2: SOAR dan keamanan
+
+Ambang, syarat tiga event, TTL, whitelist, dan alur HITL tidak berubah.
+
+| File | Masalah awal | Solusi |
+|---|---|---|
+| `src/soar.py` (C4) | Aturan DROP tertinggal selamanya bila SOAR mati | Blokir dan tiket disimpan di `soar_state.json` (izin 600). Aturan diberi tanda `aisec-soar` dan dicocokkan saat start; aturan lain tidak disentuh |
+| `src/soar.py` (C5) | Hasil iptables diabaikan | Kode keluar diperiksa; `block_failed`/`rollback_failed` dicatat dan dicoba lagi |
+| `src/soar.py`, `src/collector.py` (S2) | API tanpa autentikasi; akun korban dapat memblokir IP pilihan | `SOAR_TOKEN` wajib di semua endpoint; collector menunggu bila token ditolak |
+| `src/common.py` (S3) | Kunci pseudonim bawaan ada di kode publik | Tidak ada nilai bawaan; layanan menolak start |
+| `lab/env.sh` | Belum ada pengelolaan rahasia | Membuat `.env` acak berizin 600, tidak dilacak git |
+| `lab/new_run.sh`, `lab/capture.py`, `lab/live.py`, `tests/test_hitl.py` | Uji live atau demo di akar repositori menimpa bukti historis | Dijalankan pada salinan `runs/`; skrip menolak berjalan di akar repositori |
+| `tests/test_soar.py`, `tests/test_collector.py` | SOAR belum punya tes tanpa root | 17 tes SOAR dan 4 tes collector baru |
+
+Risiko tersisa:
+- Selama SOAR mati, aturan tetap terpasang sampai SOAR dijalankan lagi. Belum ada pengawas proses.
+- API SIEM (9001) dan inferensi (9000) belum memakai token; akun lokal di korban dapat menyisipkan alert palsu atau membaca dasbor.
+- Satu token dipakai collector dan analis, jadi audit log belum membedakan identitas analis.
+- Pseudonim pada bukti historis tetap dapat dibalik karena kunci lamanya sudah publik.
+- Blokir berbasis IP tetap rentan terhadap sumber palsu (S1).

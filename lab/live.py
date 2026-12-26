@@ -1,6 +1,9 @@
 """Uji end-to-end live dengan blokir iptables nyata (dijalankan dari root netns)."""
 import subprocess, time, json, os, signal, sys, shutil
-from capture import R, sensor, traffic, set_ip
+from capture import R, guard, sensor, traffic, set_ip
+guard()
+for k in ("PSEUDO_KEY","SOAR_TOKEN"):
+    if not os.environ.get(k): sys.exit(k+" belum diatur. Jalankan: source lab/env.sh")
 os.chdir(R); os.makedirs("results/live", exist_ok=True)
 NS = ["ip","netns","exec","victim"]; env = {**os.environ,"PYTHONPATH":R+"/src"}
 procs = [subprocess.Popen(NS+["python3","-m","uvicorn",f"{m}:app","--port",str(p),"--log-level","warning"], env=env, stdout=open(f"results/live/{m}.log","w"), stderr=subprocess.STDOUT)
@@ -19,7 +22,7 @@ for k,sec in [("portscan",30),("bruteforce",40),("dos",20),("sqli",20)]: ip+=1; 
 ep("10.10.0.5","portscan",12,False,True)
 b.wait(); time.sleep(65)
 for name,url in [("siem_alerts.json","9001/alerts"),("tickets.json","9002/tickets")]:
-    open("results/live/"+name,"w").write(subprocess.run(NS+["curl","-s","http://127.0.0.1:"+url],capture_output=True,text=True).stdout)
+    open("results/live/"+name,"w").write(subprocess.run(NS+["curl","-s","-K","-","http://127.0.0.1:"+url],input=f'header = "Authorization: Bearer {os.environ["SOAR_TOKEN"]}"' if ":9002" in ":"+url else "",capture_output=True,text=True).stdout)
 subprocess.run(NS+["wkhtmltoimage","--width","1100","http://127.0.0.1:9001/dashboard","results/live/dashboard.png"], stderr=subprocess.DEVNULL)
 open("results/live/iptables_final.txt","w").write(subprocess.run(NS+["iptables","-L","INPUT","-n","-v"],capture_output=True,text=True).stdout)
 json.dump(man, open("results/live/manifest.json","w"), indent=1)

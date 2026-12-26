@@ -11,3 +11,6 @@ venv/
 .env
 *.key
 *.pem
+# keadaan proses (memuat IP asli)
+soar_state.json*
+collector_state.json*

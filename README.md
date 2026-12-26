@@ -19,7 +19,22 @@ Angka ulangan dapat sedikit berbeda karena pewaktuan jaringan tidak deterministi
 Dockerfile/compose tidak disertakan (registry tidak dapat diakses saat pengembangan).
 
 Dasbor saat uji live: di dalam namespace victim, port 9001 (`ip netns exec victim curl localhost:9001/dashboard`).
-API HITL (port 9002): `GET /tickets`, `POST /tickets/{id}/approve|reject`.
+API HITL (port 9002, wajib token): `GET /tickets`, `POST /tickets/{id}/approve|reject`.
+
+## Demo dan uji live tanpa merekam ulang
+    sudo -i; cd <repositori>
+    cd "$(bash lab/new_run.sh)"     # salinan kerja, memakai model terlatih
+    bash lab/setup.sh
+    ip netns exec victim python3 lab/victim_web.py &
+    source lab/env.sh               # membuat/memuat .env (PSEUDO_KEY dan SOAR_TOKEN acak)
+    PYTHONPATH=lab python3 lab/live.py
+
+Contoh persetujuan analis (token lewat stdin agar tidak tampak di daftar proses):
+
+    printf 'header = "Authorization: Bearer %s"\n' "$SOAR_TOKEN" | \
+      ip netns exec victim curl -s -K - -X POST localhost:9002/tickets/1/approve
+
+Tidak ada kunci bawaan. Bukti historis di `results/` dibuat dengan kunci lama yang sudah publik, sehingga pseudonimnya dapat dibalik; isinya hanya IP lab sintetis. Untuk menganalisis ulang: `PSEUDO_KEY=ganti-kunci-lab`.
 
 ## Struktur
 - `lab/`   topologi, generator trafik, perekaman, uji live, analisis

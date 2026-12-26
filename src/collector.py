@@ -7,7 +7,7 @@ Ketahanan (lihat docs/PERUBAHAN.md, C1-C3):
 """
 import json, os, sys, time, requests, datetime as dt
 from features import FlowFeaturizer, web_features
-from common import pseudo, MITRE
+from common import pseudo, secret, MITRE
 VICTIM = "10.10.0.10"
 INFER = os.environ.get("INFER_URL", "http://127.0.0.1:9000")
 SIEM = os.environ.get("SIEM_URL", "http://127.0.0.1:9001")
@@ -15,6 +15,7 @@ SOAR = os.environ.get("SOAR_URL", "http://127.0.0.1:9002")
 TIMEOUT = (2, 10)      # detik: sambung, baca
 MAX_TRIES = 4          # hanya untuk HTTP 5xx; layanan yang tidak tersambung ditunggu tanpa batas
 MAX_BACKOFF = 5.0
+AUTH = {"Authorization": "Bearer "+secret("SOAR_TOKEN")}; secret("PSEUDO_KEY")   # gagal saat start, bukan saat alert pertama
 
 class Rejected(Exception):
     """Permintaan tidak dapat diselesaikan; event dilewati dan dicatat."""
@@ -34,10 +35,12 @@ class Collector:
         wait, tries = .2, 0
         while True:
             try:
-                r = self.S.post(url, json=body, timeout=TIMEOUT)
+                r = self.S.post(url, json=body, timeout=TIMEOUT, headers=AUTH if url.startswith(SOAR) else None)
                 if r.status_code < 400: return r.json()
-                tries += 1; why = f"HTTP {r.status_code}"
-                if r.status_code < 500 or tries >= MAX_TRIES: raise Rejected(f"{url}: {why}")
+                why = f"HTTP {r.status_code}"
+                if r.status_code != 401:      # 401 = salah konfigurasi token: tunggu, jangan buang event
+                    tries += 1
+                    if r.status_code < 500 or tries >= MAX_TRIES: raise Rejected(f"{url}: {why}")
             except requests.exceptions.ReadTimeout:
                 if not safe_repeat: raise Rejected(f"{url}: read timeout, status tidak pasti") from None
                 why = "read timeout"

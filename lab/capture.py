@@ -1,6 +1,9 @@
 """Jalankan episode dan simpan EVE JSON + manifest (dataset lab). Pakai: capture.py <nama> <seed>"""
 import subprocess, sys, time, json, os, signal
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def guard():
+    """Folder repositori berisi bukti historis paper; eksperimen hanya boleh berjalan pada salinan di runs/."""
+    if os.path.exists(R+"/HISTORICAL_SHA256SUMS"): sys.exit("Ditolak: akan menimpa bukti historis. Pakai run_all.sh atau lab/new_run.sh.")
 def sensor(out):
     os.makedirs(out, exist_ok=True)
     opts = ["flow-timeouts.tcp.new=3","flow-timeouts.tcp.closed=1","flow-timeouts.tcp.established=30",
@@ -17,6 +20,7 @@ def traffic(ns, kind, sec, seed, slow=False):
 def set_ip(ip):
     subprocess.run(f"ip -n atk addr flush dev eth0; ip -n atk addr add {ip}/24 dev eth0", shell=True, check=True)
 if __name__ == "__main__":
+    guard()
     name, seed = sys.argv[1], int(sys.argv[2]); out = f"{R}/results/capture/{name}"
     s = sensor(out); man = []
     test = name.startswith("capT")
